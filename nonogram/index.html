@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nonogram</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="description" content="Fill the grid from the number clues. / Fülle das Gitter nach den Zahlen.">
+<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191816" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+
+<header>
+  <a id="back" class="icon" href="#" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>
+    <span class="sr" lang="de">Zurück zum Spiel</span><span class="sr" lang="en">Back to the game</span>
+  </a>
+  <strong id="where"><span lang="de">Nonogramm</span><span lang="en">Nonogram</span></strong>
+  <a class="icon" href="#awards">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 4 5M17 6h3c0 3-1 5-4 5M12 14v5M8 20h8"/></svg>
+    <span class="sr" lang="de">Erfolge</span><span class="sr" lang="en">Achievements</span>
+  </a>
+  <a class="icon" href="#settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>
+    <span class="sr" lang="de">Einstellungen</span><span class="sr" lang="en">Settings</span>
+  </a>
+</header>
+
+<p id="nocookie" class="warn" hidden>
+  <span lang="de">Dieser Browser speichert hier keine Cookies. Du kannst spielen, aber dein Fortschritt geht beim Schließen verloren.</span><span lang="en">This browser is not storing cookies here. You can play, but your progress is lost when you close the page.</span>
+</p>
+<noscript><p class="warn">Bitte JavaScript einschalten. / Please turn on JavaScript.</p></noscript>
+
+<main>
+
+<section id="game">
+  <nav id="modes">
+    <a href="#level">Level</a>
+    <a href="#daily"><span lang="de">Täglich</span><span lang="en">Daily</span></a>
+    <a href="#5x5">5×5</a>
+    <a href="#10x10">10×10</a>
+    <a href="#15x15">15×15</a>
+  </nav>
+  <div id="info">
+    <b class="for-level">Level <span data-v="level">1</span></b>
+    <b class="for-daily"><span lang="de">Serie: <span data-v="streak">0</span> Tage</span><span lang="en">Streak: <span data-v="streak">0</span> days</span></b>
+    <b class="for-random"><span lang="de">Zufall</span><span lang="en">Random</span></b>
+    <span id="hearts" role="img"><svg viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/></svg><svg viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/></svg><svg viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/></svg></span>
+  </div>
+  <div id="board"><div id="cols"></div><div id="rows"></div><div id="cells"></div></div>
+  <div id="controls">
+    <strong class="when-won" role="status"><span lang="de">Gelöst!</span><span lang="en">Solved!</span></strong>
+    <p class="when-won for-daily"><span lang="de">Morgen gibt es ein neues Rätsel.</span><span lang="en">Come back tomorrow for a new puzzle.</span></p>
+    <button id="next" class="when-won not-daily"><span class="for-level"><span lang="de">Nächstes Level</span><span lang="en">Next level</span></span><span class="for-random"><span lang="de">Neues Rätsel</span><span lang="en">New puzzle</span></span></button>
+    <strong class="when-failed" role="status"><span lang="de">Keine Herzen mehr!</span><span lang="en">Out of hearts!</span></strong>
+    <button id="retry" class="when-failed"><span lang="de">Noch einmal versuchen</span><span lang="en">Try again</span></button>
+    <form id="mark" class="when-open">
+      <label><input type="radio" name="mark" value="fill" checked><span lang="de">Füllen</span><span lang="en">Fill</span></label>
+      <label><input type="radio" name="mark" value="cross"><span lang="de">Ankreuzen</span><span lang="en">Cross</span></label>
+    </form>
+    <p id="hint" class="when-open">
+      <span class="touch"><span lang="de">Tippen oder ziehen. Lange drücken setzt das andere Zeichen.</span><span lang="en">Tap or drag. Long press places the other mark.</span></span>
+      <span class="mouse"><span lang="de">Klicken oder ziehen. Die rechte Maustaste setzt das andere Zeichen.</span><span lang="en">Click or drag. The right button places the other mark.</span></span>
+    </p>
+    <div class="when-open">
+      <button id="undo" class="quiet"><span lang="de">Rückgängig</span><span lang="en">Undo</span></button>
+      <button id="restart" class="quiet"><span lang="de">Neu starten</span><span lang="en">Restart</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="settings" hidden>
+  <h1><span lang="de">Einstellungen</span><span lang="en">Settings</span></h1>
+  <form id="options">
+    <fieldset>
+      <legend><span lang="de">Sprache</span><span lang="en">Language</span></legend>
+      <label><input type="radio" name="lang" value="de"> Deutsch</label>
+      <label><input type="radio" name="lang" value="en"> English</label>
+    </fieldset>
+    <label class="row"><input type="checkbox" name="undo">
+      <span><b><span lang="de">Rückgängig-Knopf anzeigen</span><span lang="en">Show the undo button</span></b>
+      <small><span lang="de">Nimmt den letzten Strich zurück. Verlorene Herzen bleiben verloren.</span><span lang="en">Takes back the last stroke. Lost hearts stay lost.</span></small></span></label>
+  </form>
+  <details>
+    <summary><span lang="de">So wird gespielt</span><span lang="en">How to play</span></summary>
+    <div lang="de">
+      <p>Die Zahlen sagen, wie viele Felder in einer Zeile oder Spalte am Stück gefüllt sind. „3 1“ heißt: erst drei gefüllte Felder, dann mindestens ein leeres, dann ein gefülltes.</p>
+      <p>Jedes Rätsel lässt sich ohne Raten lösen. Füllst du ein falsches Feld, kostet das ein Herz. Kreuze sind nur deine Notizen und kosten nichts.</p>
+      <p>Zum Vergrößern nimmst du auf Handy und Tablet zwei Finger, am PC Strg und Plus.</p>
+    </div>
+    <div lang="en">
+      <p>The numbers tell how many cells in a row or column are filled in one go. “3 1” means three filled cells, at least one empty one, then one filled cell.</p>
+      <p>Every puzzle can be solved without guessing. Filling a wrong cell costs a heart. Crosses are only your notes and are free.</p>
+      <p>To zoom, use two fingers on a phone or tablet, or Ctrl and plus on a PC.</p>
+    </div>
+  </details>
+  <h2><span lang="de">Fortschritt sichern</span><span lang="en">Back up progress</span></h2>
+  <p><span lang="de">Dein Fortschritt liegt in einem Cookie auf diesem Gerät. Safari kann ihn löschen, wenn du 7 Tage nicht spielst. Mit dem Code stellst du alles wieder her, auch auf einem anderen Gerät.</span><span lang="en">Your progress is kept in a cookie on this device. Safari may delete it if you don’t play for 7 days. The code restores everything, on another device too.</span></p>
+  <label><span lang="de">Dein Code</span><span lang="en">Your code</span><textarea id="code" readonly rows="3"></textarea></label>
+  <button id="copy"><span lang="de">Code kopieren</span><span lang="en">Copy code</span></button>
+  <form id="restore">
+    <label><span lang="de">Code einfügen. Er ersetzt den Fortschritt auf diesem Gerät.</span><span lang="en">Paste a code. It replaces the progress on this device.</span><textarea name="code" required rows="3"></textarea></label>
+    <button><span lang="de">Wiederherstellen</span><span lang="en">Restore</span></button>
+  </form>
+  <p class="about"><span lang="de">Web-Fassung des Spiels aus <a href="https://github.com/vayun-mathur/Modern-Apps" rel="noopener">Modern Apps</a> von Vayun Mathur. Freie Software unter der <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener">GPL 3</a>.</span><span lang="en">Web version of the game from <a href="https://github.com/vayun-mathur/Modern-Apps" rel="noopener">Modern Apps</a> by Vayun Mathur. Free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener">GPL 3</a>.</span></p>
+</section>
+
+<section id="awards" hidden>
+  <h1><span lang="de">Erfolge</span><span lang="en">Achievements</span></h1>
+  <ul>
+    <li data-stat="total" data-goal="1"><b><span lang="de">Bildschön</span><span lang="en">Picture Perfect</span></b><small><span lang="de">Löse dein erstes Rätsel.</span><span lang="en">Complete your first puzzle.</span></small></li>
+    <li data-stat="random" data-goal="5"><b><span lang="de">Mischmeister</span><span lang="en">Shuffle Master</span></b><small><span lang="de">Löse 5 Zufallsrätsel.</span><span lang="en">Complete 5 random puzzles.</span></small></li>
+    <li data-stat="random" data-goal="10"><b><span lang="de">Misch-Stammgast</span><span lang="en">Shuffle Regular</span></b><small><span lang="de">Löse 10 Zufallsrätsel.</span><span lang="en">Complete 10 random puzzles.</span></small></li>
+    <li data-stat="random" data-goal="50"><b><span lang="de">Misch-Veteran</span><span lang="en">Shuffle Veteran</span></b><small><span lang="de">Löse 50 Zufallsrätsel.</span><span lang="en">Complete 50 random puzzles.</span></small></li>
+    <li data-stat="big" data-goal="1"><b><span lang="de">Das große Bild</span><span lang="en">The Big Picture</span></b><small><span lang="de">Löse ein 15×15-Rätsel.</span><span lang="en">Complete a 15×15 puzzle.</span></small></li>
+    <li data-stat="flawless" data-goal="1"><b><span lang="de">Genau gelesen</span><span lang="en">Careful Reader</span></b><small><span lang="de">Löse ein Rätsel, ohne ein Herz zu verlieren.</span><span lang="en">Complete a puzzle without losing a single heart.</span></small></li>
+    <li data-stat="daily" data-goal="1"><b><span lang="de">Tägliche Gewohnheit</span><span lang="en">Daily Habit</span></b><small><span lang="de">Löse ein Tagesrätsel.</span><span lang="en">Complete a daily puzzle.</span></small></li>
+    <li data-stat="total" data-goal="10"><b><span lang="de">Den Dreh raus</span><span lang="en">Getting The Hang Of It</span></b><small><span lang="de">Löse 10 Rätsel.</span><span lang="en">Complete 10 puzzles.</span></small></li>
+    <li data-stat="total" data-goal="50"><b><span lang="de">Galeriebesitz</span><span lang="en">Gallery Owner</span></b><small><span lang="de">Löse 50 Rätsel.</span><span lang="en">Complete 50 puzzles.</span></small></li>
+    <li data-stat="total" data-goal="100"><b><span lang="de">Großmeisterlich</span><span lang="en">Grandmaster</span></b><small><span lang="de">Löse 100 Rätsel.</span><span lang="en">Complete 100 puzzles.</span></small></li>
+    <li data-stat="total" data-goal="1000"><b><span lang="de">Legende</span><span lang="en">Legend</span></b><small><span lang="de">Löse 1000 Rätsel.</span><span lang="en">Complete 1000 puzzles.</span></small></li>
+    <li data-stat="r5" data-goal="5"><b><span lang="de">Schnellstart</span><span lang="en">Quick Starter</span></b><small><span lang="de">Löse 5 Zufallsrätsel in 5×5.</span><span lang="en">Complete 5 random 5×5 puzzles.</span></small></li>
+    <li data-stat="r5" data-goal="10"><b><span lang="de">5×5-Stammgast</span><span lang="en">Five-by-Five Regular</span></b><small><span lang="de">Löse 10 Zufallsrätsel in 5×5.</span><span lang="en">Complete 10 random 5×5 puzzles.</span></small></li>
+    <li data-stat="r10" data-goal="5"><b><span lang="de">10×10-Einstieg</span><span lang="en">Ten-by-Ten Beginner</span></b><small><span lang="de">Löse 5 Zufallsrätsel in 10×10.</span><span lang="en">Complete 5 random 10×10 puzzles.</span></small></li>
+    <li data-stat="r15" data-goal="5"><b><span lang="de">15×15-Einstieg</span><span lang="en">Big Picture Beginner</span></b><small><span lang="de">Löse 5 Zufallsrätsel in 15×15.</span><span lang="en">Complete 5 random 15×15 puzzles.</span></small></li>
+    <li data-stat="beststreak" data-goal="7"><b><span lang="de">Wochenserie</span><span lang="en">Week Streak</span></b><small><span lang="de">Löse das Tagesrätsel 7 Tage in Folge.</span><span lang="en">Complete the daily puzzle 7 days in a row.</span></small></li>
+    <li data-stat="beststreak" data-goal="30"><b><span lang="de">Monatsserie</span><span lang="en">Month Streak</span></b><small><span lang="de">Löse das Tagesrätsel 30 Tage in Folge.</span><span lang="en">Complete the daily puzzle 30 days in a row.</span></small></li>
+  </ul>
+</section>
+
+</main>
+
+<dialog id="ask">
+  <form method="dialog">
+    <h2><span lang="de">Rätsel neu starten?</span><span lang="en">Restart this puzzle?</span></h2>
+    <p><span lang="de">Alle Zeichen in diesem Rätsel werden gelöscht.</span><span lang="en">All your marks on this puzzle will be cleared.</span></p>
+    <button value="no"><span lang="de">Abbrechen</span><span lang="en">Cancel</span></button>
+    <button value="yes" class="danger"><span lang="de">Neu starten</span><span lang="en">Restart</span></button>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+<template id="msg-award"><small><span lang="de">Neuer Erfolg</span><span lang="en">New achievement</span></small></template>
+<template id="msg-copied"><span lang="de">Code kopiert</span><span lang="en">Code copied</span></template>
+<template id="msg-restored"><span lang="de">Fortschritt wiederhergestellt</span><span lang="en">Progress restored</span></template>
+<template id="msg-badcode"><span lang="de">Dieser Code gehört nicht zu Nonogramm oder ist unvollständig.</span><span lang="en">This code is not from Nonogram or is incomplete.</span></template>
+
+</body>
+</html>

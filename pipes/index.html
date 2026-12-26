@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pipes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="description" content="Connect the dots, fill the board. / Verbinde die Punkte, fülle das Feld.">
+<meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+
+<header>
+  <a id="back" class="icon" href="#" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>
+    <span class="sr" lang="de">Zurück</span><span class="sr" lang="en">Back</span>
+  </a>
+  <strong id="where">Pipes</strong>
+  <a class="icon" href="#awards">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 4 5M17 6h3c0 3-1 5-4 5M12 14v5M8 20h8"/></svg>
+    <span class="sr" lang="de">Erfolge</span><span class="sr" lang="en">Achievements</span>
+  </a>
+  <a class="icon" href="#settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>
+    <span class="sr" lang="de">Einstellungen</span><span class="sr" lang="en">Settings</span>
+  </a>
+</header>
+
+<p id="nocookie" class="warn" hidden>
+  <span lang="de">Dieser Browser speichert hier keine Cookies. Du kannst spielen, aber dein Fortschritt geht beim Schließen verloren.</span>
+  <span lang="en">This browser is not storing cookies here. You can play, but your progress is lost when you close the page.</span>
+</p>
+<noscript><p class="warn">Bitte JavaScript einschalten. / Please turn on JavaScript.</p></noscript>
+
+<main>
+
+<section id="home">
+  <div class="cards">
+    <a href="#daily">
+      <b><span lang="de">Tagesrätsel</span><span lang="en">Daily puzzles</span></b>
+      <i><span data-v="dailyDone">0</span>/5</i>
+      <small><span lang="de">Serie: <span data-v="streak">0</span> Tage</span><span lang="en">Streak: <span data-v="streak">0</span> days</span></small>
+    </a>
+    <a href="#random">
+      <b><span lang="de">Zufall</span><span lang="en">Random</span></b>
+      <i data-v="random">0</i>
+      <small><span lang="de">Ein zufälliges Level nach Schwierigkeit</span><span lang="en">A random level by difficulty</span></small>
+    </a>
+  </div>
+
+  <details>
+    <summary><span lang="de">So wird gespielt</span><span lang="en">How to play</span></summary>
+    <div lang="de">
+      <p>Ziehe von einem Punkt zum anderen der gleichen Farbe. Fertig ist das Level, wenn alle Paare verbunden sind und jedes Feld gefüllt ist.</p>
+      <p>Ziehst du auf deiner Linie zurück, wird sie kürzer. Setzt du mitten in einer Linie an, geht es ab dort weiter. Einen Stern gibt es, wenn du nur einen Zug pro Farbe brauchst.</p>
+      <p>Große Felder vergrößerst und verschiebst du auf Handy und Tablet mit zwei Fingern, am PC mit Strg und Plus.</p>
+      <p>Sonderformen: Über eine <b>Brücke</b> dürfen zwei Linien gerade hinweg. <b>Portale</b> verbinden zwei Felder. Beim <b>Randsprung</b> geht eine Linie am Rand hinaus und gegenüber wieder hinein. Bei <b>Drillingen</b> gehören drei Punkte zusammen.</p>
+    </div>
+    <div lang="en">
+      <p>Drag from a dot to the other dot of the same colour. The level is solved when every pair is connected and every cell is filled.</p>
+      <p>Drag back along your line to shorten it. Start in the middle of a line to continue from there. You earn a star for using just one move per colour.</p>
+      <p>On a phone or tablet, zoom and move large boards with two fingers; on a PC use Ctrl and plus.</p>
+      <p>Special shapes: two lines may cross straight over a <b>bridge</b>. <b>Portals</b> join two cells. With <b>wrap</b>, a line leaves at the edge and comes back in on the other side. In <b>triplets</b>, three dots belong together.</p>
+    </div>
+  </details>
+
+  <h2><span lang="de">Größen</span><span lang="en">Sizes</span></h2>
+  <nav class="packs">
+<!-- sizes -->
+<a href="#5x5" data-n="300" data-rows="5" data-daily><b>5×5</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#6x6" data-n="300" data-rows="6" data-daily><b>6×6</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#7x7" data-n="300" data-rows="7" data-daily><b>7×7</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#8x8" data-n="300" data-rows="8" data-daily><b>8×8</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#9x9" data-n="300" data-rows="9" data-daily><b>9×9</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#10x10" data-n="300" data-rows="10" data-daily><b>10×10</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#11x11" data-n="300" data-rows="11" data-daily><b>11×11</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#12x12" data-n="300" data-rows="12" data-daily><b>12×12</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#13x13" data-n="300" data-rows="13" data-daily><b>13×13</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#14x14" data-n="300" data-rows="14" data-daily><b>14×14</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#15x15" data-n="300" data-rows="15"><b>15×15</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#16x16" data-n="300" data-rows="16"><b>16×16</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#17x17" data-n="300" data-rows="17"><b>17×17</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#18x18" data-n="300" data-rows="18"><b>18×18</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#19x19" data-n="300" data-rows="19"><b>19×19</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#20x20" data-n="300" data-rows="20"><b>20×20</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#21x21" data-n="300" data-rows="21"><b>21×21</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#22x22" data-n="300" data-rows="22"><b>22×22</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#23x23" data-n="300" data-rows="23"><b>23×23</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#24x24" data-n="300" data-rows="24"><b>24×24</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#25x25" data-n="300" data-rows="25"><b>25×25</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#26x26" data-n="300" data-rows="26"><b>26×26</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#27x27" data-n="300" data-rows="27"><b>27×27</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#28x28" data-n="300" data-rows="28"><b>28×28</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#29x29" data-n="300" data-rows="29"><b>29×29</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#30x30" data-n="300" data-rows="30"><b>30×30</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#31x31" data-n="300" data-rows="31"><b>31×31</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#32x32" data-n="300" data-rows="32"><b>32×32</b> <i>0/300</i><progress max="300" value="0"></progress></a>
+<a href="#33x33" data-n="10" data-rows="33"><b>33×33</b> <i>0/10</i><progress max="10" value="0"></progress></a>
+<a href="#34x34" data-n="10" data-rows="34"><b>34×34</b> <i>0/10</i><progress max="10" value="0"></progress></a>
+<a href="#35x35" data-n="10" data-rows="35"><b>35×35</b> <i>0/10</i><progress max="10" value="0"></progress></a>
+<a href="#36x36" data-n="10" data-rows="36"><b>36×36</b> <i>0/10</i><progress max="10" value="0"></progress></a>
+<a href="#37x37" data-n="10" data-rows="37"><b>37×37</b> <i>0/10</i><progress max="10" value="0"></progress></a>
+<a href="#38x38" data-n="10" data-rows="38"><b>38×38</b> <i>0/10</i><progress max="10" value="0"></progress></a>
+<a href="#39x39" data-n="10" data-rows="39"><b>39×39</b> <i>0/10</i><progress max="10" value="0"></progress></a>
+<a href="#40x40" data-n="1" data-rows="40"><b>40×40</b> <i>0/1</i><progress max="1" value="0"></progress></a>
+<!-- /sizes -->
+  </nav>
+  <h2><span lang="de">Sonderformen</span><span lang="en">Special shapes</span></h2>
+  <nav class="packs">
+<!-- shapes -->
+<a href="#tower" data-n="30" data-rows="8" data-daily><b><span lang="de">Turm</span><span lang="en">Tower</span></b> <i>0/30</i><progress max="30" value="0"></progress></a>
+<a href="#hourglass" data-n="30" data-rows="10" data-daily><b><span lang="de">Sanduhr</span><span lang="en">Hourglass</span></b> <i>0/30</i><progress max="30" value="0"></progress></a>
+<a href="#blob" data-n="30" data-rows="6" data-daily><b><span lang="de">Klecks</span><span lang="en">Blob</span></b> <i>0/30</i><progress max="30" value="0"></progress></a>
+<a href="#inkblot" data-n="30" data-rows="8" data-daily><b><span lang="de">Tintenfleck</span><span lang="en">Inkblot</span></b> <i>0/30</i><progress max="30" value="0"></progress></a>
+<a href="#walls" data-n="30" data-rows="7" data-daily><b><span lang="de">Mauern</span><span lang="en">Walls</span></b> <i>0/30</i><progress max="30" value="0"></progress></a>
+<a href="#blockers" data-n="3" data-rows="5" data-daily><b><span lang="de">Hindernisse</span><span lang="en">Blockers</span></b> <i>0/3</i><progress max="3" value="0"></progress></a>
+<a href="#bridges" data-n="3" data-rows="5"><b><span lang="de">Brücken</span><span lang="en">Bridges</span></b> <i>0/3</i><progress max="3" value="0"></progress></a>
+<a href="#hexes" data-n="3" data-rows="3"><b><span lang="de">Sechsecke</span><span lang="en">Hexes</span></b> <i>0/3</i><progress max="3" value="0"></progress></a>
+<a href="#portals" data-n="3" data-rows="5"><b><span lang="de">Portale</span><span lang="en">Portals</span></b> <i>0/3</i><progress max="3" value="0"></progress></a>
+<a href="#triplets" data-n="3" data-rows="5"><b><span lang="de">Drillinge</span><span lang="en">Triplets</span></b> <i>0/3</i><progress max="3" value="0"></progress></a>
+<a href="#wrap" data-n="3" data-rows="5"><b><span lang="de">Randsprung</span><span lang="en">Wrap</span></b> <i>0/3</i><progress max="3" value="0"></progress></a>
+<!-- /shapes -->
+  </nav>
+</section>
+
+<section id="levels" hidden>
+  <nav id="grid"></nav>
+</section>
+
+<section id="random" hidden>
+  <p><span lang="de">Gelöste Zufallsspiele: </span><span lang="en">Random games solved: </span><b data-v="random">0</b></p>
+  <nav class="cards">
+    <a href="#random/easy" data-min="5" data-max="8"><b><span lang="de">Leicht</span><span lang="en">Easy</span></b><i data-v="easy">0</i><small>5×5 – 8×8</small></a>
+    <a href="#random/medium" data-min="9" data-max="11"><b><span lang="de">Mittel</span><span lang="en">Medium</span></b><i data-v="medium">0</i><small>9×9 – 11×11</small></a>
+    <a href="#random/hard" data-min="12" data-max="15"><b><span lang="de">Schwer</span><span lang="en">Hard</span></b><i data-v="hard">0</i><small>12×12 – 15×15</small></a>
+    <a href="#random/extreme" data-min="16" data-max="18"><b><span lang="de">Extrem</span><span lang="en">Extreme</span></b><i data-v="extreme">0</i><small>16×16 – 18×18</small></a>
+    <a href="#random/ultra" data-min="19" data-max="20"><b>Ultra</b><i data-v="ultra">0</i><small>19×19 – 20×20</small></a>
+  </nav>
+</section>
+
+<section id="game" hidden>
+  <div id="info">
+    <div id="picker">
+      <a id="prev" class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg><span class="sr" lang="de">Voriges Level</span><span class="sr" lang="en">Previous level</span></a>
+      <div>Level <b data-v="level">1</b><small class="solved"><span lang="de">Geschafft</span><span lang="en">Completed</span></small></div>
+      <a id="next" class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg><span class="sr" lang="de">Nächstes Level</span><span class="sr" lang="en">Next level</span></a>
+    </div>
+    <div><span lang="de">Züge</span><span lang="en">Moves</span> <b data-v="moves">0</b>
+      <small><span lang="de">Bestwert</span><span lang="en">Best</span> <span data-v="best">–</span> · <span lang="de">Ziel</span><span lang="en">Par</span> <span data-v="par">0</span></small></div>
+  </div>
+  <svg id="board" role="img"></svg>
+  <p id="status" aria-live="polite">
+    <span class="when-full"><span lang="de">Alle Paare sind verbunden. Fülle noch jedes Feld.</span><span lang="en">Every pair is connected. Fill every cell to finish.</span></span>
+    <strong class="when-won"><span lang="de">Gelöst in <span data-v="moves">0</span> Zügen!</span><span lang="en">Solved in <span data-v="moves">0</span> moves!</span></strong>
+  </p>
+  <div id="actions">
+    <button id="undo" class="when-open"><span lang="de">Rückgängig</span><span lang="en">Undo</span></button>
+    <button id="restart" class="when-open"><span lang="de">Neu starten</span><span lang="en">Restart</span></button>
+    <a id="onward" class="button when-won"><span lang="de">Nächstes Level</span><span lang="en">Next level</span></a>
+    <button id="again" class="when-won"><span lang="de">Noch einmal</span><span lang="en">Play again</span></button>
+    <a id="list" class="button when-won"><span lang="de">Zur Übersicht</span><span lang="en">Back to the list</span></a>
+  </div>
+</section>
+
+<section id="settings" hidden>
+  <h1><span lang="de">Einstellungen</span><span lang="en">Settings</span></h1>
+  <form id="options">
+    <fieldset>
+      <legend><span lang="de">Sprache</span><span lang="en">Language</span></legend>
+      <label><input type="radio" name="lang" value="de"> Deutsch</label>
+      <label><input type="radio" name="lang" value="en"> English</label>
+    </fieldset>
+    <label class="row"><input type="checkbox" name="cut">
+      <span><b><span lang="de">Andere Linien durchschneiden</span><span lang="en">Cut through other lines</span></b>
+      <small><span lang="de">Ist das aus, hält eine neue Linie an vorhandenen an.</span><span lang="en">When off, a new line stops at existing ones.</span></small></span></label>
+    <label class="row"><input type="checkbox" name="letters">
+      <span><b><span lang="de">Farben mit Buchstaben</span><span lang="en">Colours with letters</span></b>
+      <small><span lang="de">Hilft, wenn Farben schwer zu unterscheiden sind. Ab 25 Farben immer an.</span><span lang="en">Helps when colours are hard to tell apart. Always on from 25 colours.</span></small></span></label>
+  </form>
+  <h2><span lang="de">Fortschritt sichern</span><span lang="en">Back up progress</span></h2>
+  <p><span lang="de">Dein Fortschritt liegt in Cookies auf diesem Gerät. Safari kann sie löschen, wenn du 7 Tage nicht spielst. Mit dem Code stellst du alles wieder her, auch auf einem anderen Gerät.</span>
+     <span lang="en">Your progress is kept in cookies on this device. Safari may delete them if you don't play for 7 days. The code restores everything, on another device too.</span></p>
+  <label><span lang="de">Dein Code</span><span lang="en">Your code</span><textarea id="code" readonly rows="3"></textarea></label>
+  <button id="copy"><span lang="de">Code kopieren</span><span lang="en">Copy code</span></button>
+  <form id="restore">
+    <label><span lang="de">Code einfügen. Er ersetzt den Fortschritt auf diesem Gerät.</span><span lang="en">Paste a code. It replaces the progress on this device.</span><textarea name="code" required rows="3"></textarea></label>
+    <button><span lang="de">Wiederherstellen</span><span lang="en">Restore</span></button>
+  </form>
+  <p class="about"><span lang="de">Web-Fassung des Spiels aus <a href="https://github.com/vayun-mathur/Modern-Apps" rel="noopener">Modern Apps</a> von Vayun Mathur. Freie Software unter der <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener">GPL 3</a>.</span><span lang="en">Web version of the game from <a href="https://github.com/vayun-mathur/Modern-Apps" rel="noopener">Modern Apps</a> by Vayun Mathur. Free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener">GPL 3</a>.</span></p>
+</section>
+
+<section id="awards" hidden>
+  <h1><span lang="de">Erfolge</span><span lang="en">Achievements</span></h1>
+  <ul>
+    <li data-stat="connected" data-goal="1"><b><span lang="de">Klempner</span><span lang="en">Plumber</span></b><small><span lang="de">Verbinde dein erstes Farbpaar.</span><span lang="en">Complete your first flow.</span></small></li>
+    <li data-stat="levels" data-goal="1"><b><span lang="de">Verbunden</span><span lang="en">Connected</span></b><small><span lang="de">Schaffe dein erstes Level.</span><span lang="en">Complete your first level.</span></small></li>
+    <li data-stat="perfect" data-goal="1"><b><span lang="de">Perfektionist</span><span lang="en">Perfectionist</span></b><small><span lang="de">Löse ein Level mit der kleinsten Zugzahl.</span><span lang="en">Complete a level in the optimal number of moves.</span></small></li>
+    <li data-stat="levels" data-goal="50"><b><span lang="de">Rohrmeister</span><span lang="en">Pipe Master</span></b><small><span lang="de">Schaffe 50 verschiedene Level.</span><span lang="en">Complete 50 unique levels.</span></small></li>
+    <li data-stat="pipes" data-goal="1000"><b><span lang="de">Pipeline-Profi</span><span lang="en">Pipeline Pro</span></b><small><span lang="de">Verlege insgesamt 1000 Rohre.</span><span lang="en">Place 1000 pipes in total.</span></small></li>
+    <li data-stat="five" data-goal="300"><b><span lang="de">5×5-Champion</span><span lang="en">5×5 Champion</span></b><small><span lang="de">Schaffe alle Level im 5×5-Paket.</span><span lang="en">Complete all levels in the 5×5 pack.</span></small></li>
+    <li data-stat="daily" data-goal="1"><b><span lang="de">Tägliche Gewohnheit</span><span lang="en">Daily Habit</span></b><small><span lang="de">Schaffe ein Tagesrätsel.</span><span lang="en">Complete a daily puzzle.</span></small></li>
+    <li data-stat="beststreak" data-goal="7"><b><span lang="de">Wochenserie</span><span lang="en">Week Streak</span></b><small><span lang="de">Löse 7 Tage in Folge alle Tagesrätsel.</span><span lang="en">Clear the daily puzzles 7 days in a row.</span></small></li>
+    <li data-stat="beststreak" data-goal="30"><b><span lang="de">Monatsserie</span><span lang="en">Month Streak</span></b><small><span lang="de">Löse 30 Tage in Folge alle Tagesrätsel.</span><span lang="en">Clear the daily puzzles 30 days in a row.</span></small></li>
+    <li data-stat="random" data-goal="10"><b><span lang="de">Zufall: Einsteiger</span><span lang="en">Random Starter</span></b><small><span lang="de">Schaffe 10 Zufallsspiele.</span><span lang="en">Complete 10 random games.</span></small></li>
+    <li data-stat="random" data-goal="50"><b><span lang="de">Zufall: Stammgast</span><span lang="en">Random Regular</span></b><small><span lang="de">Schaffe 50 Zufallsspiele.</span><span lang="en">Complete 50 random games.</span></small></li>
+    <li data-stat="random" data-goal="100"><b><span lang="de">Zufall: Veteran</span><span lang="en">Random Veteran</span></b><small><span lang="de">Schaffe 100 Zufallsspiele.</span><span lang="en">Complete 100 random games.</span></small></li>
+    <li data-stat="random" data-goal="1000"><b><span lang="de">Zufall: Legende</span><span lang="en">Random Legend</span></b><small><span lang="de">Schaffe 1000 Zufallsspiele.</span><span lang="en">Complete 1000 random games.</span></small></li>
+    <li data-stat="easy" data-goal="10"><b><span lang="de">Leicht: Einsteiger</span><span lang="en">Easy Starter</span></b><small><span lang="de">Schaffe 10 leichte Zufallsspiele.</span><span lang="en">Complete 10 random easy games.</span></small></li>
+    <li data-stat="easy" data-goal="50"><b><span lang="de">Leicht: Veteran</span><span lang="en">Easy Veteran</span></b><small><span lang="de">Schaffe 50 leichte Zufallsspiele.</span><span lang="en">Complete 50 random easy games.</span></small></li>
+    <li data-stat="easy" data-goal="100"><b><span lang="de">Leicht: Legende</span><span lang="en">Easy Legend</span></b><small><span lang="de">Schaffe 100 leichte Zufallsspiele.</span><span lang="en">Complete 100 random easy games.</span></small></li>
+    <li data-stat="medium" data-goal="10"><b><span lang="de">Mittel: Einsteiger</span><span lang="en">Medium Starter</span></b><small><span lang="de">Schaffe 10 mittlere Zufallsspiele.</span><span lang="en">Complete 10 random medium games.</span></small></li>
+    <li data-stat="medium" data-goal="50"><b><span lang="de">Mittel: Veteran</span><span lang="en">Medium Veteran</span></b><small><span lang="de">Schaffe 50 mittlere Zufallsspiele.</span><span lang="en">Complete 50 random medium games.</span></small></li>
+    <li data-stat="medium" data-goal="100"><b><span lang="de">Mittel: Legende</span><span lang="en">Medium Legend</span></b><small><span lang="de">Schaffe 100 mittlere Zufallsspiele.</span><span lang="en">Complete 100 random medium games.</span></small></li>
+    <li data-stat="hard" data-goal="10"><b><span lang="de">Schwer: Einsteiger</span><span lang="en">Hard Starter</span></b><small><span lang="de">Schaffe 10 schwere Zufallsspiele.</span><span lang="en">Complete 10 random hard games.</span></small></li>
+    <li data-stat="hard" data-goal="50"><b><span lang="de">Schwer: Veteran</span><span lang="en">Hard Veteran</span></b><small><span lang="de">Schaffe 50 schwere Zufallsspiele.</span><span lang="en">Complete 50 random hard games.</span></small></li>
+    <li data-stat="hard" data-goal="100"><b><span lang="de">Schwer: Legende</span><span lang="en">Hard Legend</span></b><small><span lang="de">Schaffe 100 schwere Zufallsspiele.</span><span lang="en">Complete 100 random hard games.</span></small></li>
+    <li data-stat="extreme" data-goal="10"><b><span lang="de">Extrem: Einsteiger</span><span lang="en">Extreme Starter</span></b><small><span lang="de">Schaffe 10 extreme Zufallsspiele.</span><span lang="en">Complete 10 random extreme games.</span></small></li>
+    <li data-stat="extreme" data-goal="50"><b><span lang="de">Extrem: Veteran</span><span lang="en">Extreme Veteran</span></b><small><span lang="de">Schaffe 50 extreme Zufallsspiele.</span><span lang="en">Complete 50 random extreme games.</span></small></li>
+    <li data-stat="extreme" data-goal="100"><b><span lang="de">Extrem: Legende</span><span lang="en">Extreme Legend</span></b><small><span lang="de">Schaffe 100 extreme Zufallsspiele.</span><span lang="en">Complete 100 random extreme games.</span></small></li>
+    <li data-stat="ultra" data-goal="10"><b><span lang="de">Ultra: Einsteiger</span><span lang="en">Ultra Starter</span></b><small><span lang="de">Schaffe 10 ultraschwere Zufallsspiele.</span><span lang="en">Complete 10 random ultra games.</span></small></li>
+    <li data-stat="ultra" data-goal="50"><b><span lang="de">Ultra: Veteran</span><span lang="en">Ultra Veteran</span></b><small><span lang="de">Schaffe 50 ultraschwere Zufallsspiele.</span><span lang="en">Complete 50 random ultra games.</span></small></li>
+    <li data-stat="ultra" data-goal="100"><b><span lang="de">Ultra: Legende</span><span lang="en">Ultra Legend</span></b><small><span lang="de">Schaffe 100 ultraschwere Zufallsspiele.</span><span lang="en">Complete 100 random ultra games.</span></small></li>
+  </ul>
+</section>
+
+</main>
+
+<dialog id="ask">
+  <form method="dialog">
+    <h2><span lang="de">Level neu starten?</span><span lang="en">Restart level?</span></h2>
+    <p><span lang="de">Alle Linien in diesem Level werden gelöscht.</span><span lang="en">All lines in this level are cleared.</span></p>
+    <button value="no"><span lang="de">Abbrechen</span><span lang="en">Cancel</span></button>
+    <button value="yes" class="danger"><span lang="de">Neu starten</span><span lang="en">Restart</span></button>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+<template id="msg-award"><small><span lang="de">Neuer Erfolg</span><span lang="en">New achievement</span></small></template>
+<template id="msg-load"><span lang="de">Das Level konnte nicht geladen werden. Prüfe die Verbindung und versuche es noch einmal.</span><span lang="en">The level could not be loaded. Check your connection and try again.</span></template>
+<template id="msg-copied"><span lang="de">Code kopiert</span><span lang="en">Code copied</span></template>
+<template id="msg-restored"><span lang="de">Fortschritt wiederhergestellt</span><span lang="en">Progress restored</span></template>
+<template id="msg-badcode"><span lang="de">Dieser Code gehört nicht zu Pipes oder ist unvollständig.</span><span lang="en">This code is not from Pipes or is incomplete.</span></template>
+
+</body>
+</html>
