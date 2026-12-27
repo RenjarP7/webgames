@@ -2,9 +2,9 @@
 
 Two puzzle games for the browser, on phones, tablets and PCs. In English and German.
 
-- **[Play Pipes](pipes/)**: connect the dots and fill the whole board. 47 packs with 8,639 levels,
+- **[Play Pipes](https://renjarp7.github.io/webgames/pipes/)**: connect the dots and fill the whole board. 47 packs with 8,639 levels,
   daily puzzles and random levels.
-- **[Play Nonogram](nonogram/)**: fill in pictures from number clues. Levels, a daily puzzle and
+- **[Play Nonogram](https://renjarp7.github.io/webgames/nonogram/)**: fill in pictures from number clues. Levels, a daily puzzle and
   random puzzles.
 
 ## How it is built
