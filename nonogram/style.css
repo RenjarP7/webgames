@@ -1,13 +1,13 @@
 :root {
   color-scheme: light dark;
   --bg: #f3f1ec; --card: #fff; --ink: #211f1c; --soft: #655f57; --line: #d5cfc4;
-  --accent: #a3322b; --on-accent: #fff; --good: #2c7a35; --bad: #b3261e;
+  --accent: #211f1c; --on-accent: #f3f1ec; --heart: #a3322b; --good: #2c7a35; --bad: #b3261e;
   font: 1rem/1.45 system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #191816; --card: #262422; --ink: #f0ece4; --soft: #b3aca1; --line: #45413b;
-    --accent: #f0958c; --on-accent: #3b0a07; --good: #7fd08a; --bad: #ff8a80;
+    --accent: #f0ece4; --on-accent: #191816; --heart: #f0958c; --good: #7fd08a; --bad: #ff8a80;
   }
 }
 * { box-sizing: border-box; }
@@ -67,7 +67,7 @@ body.playing { min-height: calc(100 * var(--vh)); }
 #modes a[aria-current] { background: var(--ink); color: var(--bg); }
 #info { grid-area: info; display: flex; align-items: center; gap: 1.25rem; font-size: 1.15rem; }
 #hearts { display: flex; gap: .2rem; }
-#hearts svg { width: 1.5rem; height: 1.5rem; fill: var(--accent); }
+#hearts svg { width: 1.5rem; height: 1.5rem; fill: var(--heart); }
 #hearts .lost { fill: none; stroke: var(--soft); stroke-width: 1.5; }
 
 #board { grid-area: board; align-self: center; display: grid; grid-template-columns: auto auto; justify-content: center;
@@ -107,7 +107,7 @@ body.playing { min-height: calc(100 * var(--vh)); }
 #mark label { position: relative; min-width: 7.5rem; padding: .6rem 1rem; font-weight: 600; cursor: pointer; }
 #mark input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 #mark label.on { background: var(--ink); color: var(--bg); }
-#mark label:focus-within { outline: 3px solid var(--accent); outline-offset: -3px; }
+#mark label:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: -6px; } /* keyboard only */
 .begun #hint { visibility: hidden; } /* keeps its place, so that the board never moves under the finger */
 .mouse { display: none; }
 @media (hover: hover) and (pointer: fine) { .mouse { display: inline; } .touch { display: none; } }
