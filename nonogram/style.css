@@ -17,6 +17,7 @@
 body {
   margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
   background: var(--bg); color: var(--ink); touch-action: manipulation; -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent; /* or phones flash the whole board on every tap */
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 a { color: inherit; text-decoration: none; }
@@ -40,6 +41,7 @@ section { width: 100%; max-width: 60rem; margin: 0 auto; padding: .5rem 1rem 2re
   background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600; cursor: pointer;
 }
 button:disabled { opacity: .4; cursor: default; }
+a:active, button:not(:disabled):active { opacity: .65; }
 progress { grid-column: 1 / -1; }
 .packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .6rem; }
 .packs i { color: var(--soft); font-size: .85rem; }
@@ -83,6 +85,7 @@ body.playing { min-height: calc(100 * var(--vh)); }
   background: var(--card); cursor: pointer;
   /* One finger marks cells, two fingers zoom and pan the page: the browser does that part. */
   touch-action: pinch-zoom; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+#cells button:active { opacity: 1; }
 #cells button { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--soft);
   box-shadow: inset 1px 1px var(--line); touch-action: inherit; }
 #cells .fill { background: var(--ink); }
@@ -93,7 +96,7 @@ body.playing { min-height: calc(100 * var(--vh)); }
 #cells .wrong { color: var(--bad); background-color: color-mix(in srgb, var(--bad) 20%, transparent); }
 #cells::after { content: ""; position: absolute; inset: 0 -2px -2px 0; pointer-events: none; /* a heavier line every five cells */
   background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px calc(var(--cell) * 5)), repeating-linear-gradient(var(--ink) 0 2px, transparent 2px calc(var(--cell) * 5)); }
-.won #cells .fill { background: var(--accent); }
+.failed #cells .fill { background: #ee958c; }
 
 #controls { grid-area: controls; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; min-height: 10rem; text-align: center; }
 #controls p { margin: 0; color: var(--soft); font-size: .9rem; }

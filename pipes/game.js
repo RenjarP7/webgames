@@ -449,7 +449,8 @@ function endStroke(event) {
   const stroke = game && game.stroke;
   if (!stroke || event.pointerId !== stroke.id) return;
   game.stroke = null;
-  // Only a changed board is a move; a tap is not.
+  if (!stroke.moved) return;
+  // Only a changed board is a move; drawing the same line again is not.
   if (sameLines(game.board, stroke.before)) return dropTo(stroke.before);
   if (stroke.line.length > 1) count('pipes');
   if (isConnected(game.level, stroke.color, stroke.line)) setState({ connected: 1 });
